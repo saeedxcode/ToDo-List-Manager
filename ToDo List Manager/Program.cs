@@ -1,4 +1,7 @@
-﻿class Program
+﻿using ToDo_List_Manager;
+using Task = ToDo_List_Manager.Task;
+
+class Program
 {
     private static List<Task> tasks = new List<Task>();
     private static int nextId = 1;
@@ -13,6 +16,7 @@
             ShowMenu();
 
             string choice = Console.ReadLine();
+
             if (choice == "0")
             {
                 Console.ForegroundColor = ConsoleColor.Green;
@@ -21,6 +25,13 @@
                 Thread.Sleep(1500);
                 break;
             }
+            
+            HandleChoice(choice);
+
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine("\nPress any key to continue...");
+            Console.ResetColor();
+            Console.ReadKey();
         }
 
 
@@ -92,8 +103,127 @@
             Console.WriteLine();
         }
 
+        static void AddNewTask()
+        {
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("\n Add New Task");
+            Console.WriteLine(new string('=' , 50));
+            Console.ResetColor();
 
-        Console.ReadKey();
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Title: ");
+            Console.ResetColor();
+            string title = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Title cannot empty! Please enter valid Title");
+                Console.ResetColor();
+            }
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Description (optional): ");
+            Console.ResetColor();
+            string description = Console.ReadLine();
+
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Priority (1. Low, 2. Medium, 3. High");
+            Console.ResetColor();
+            Priority priority = GetPriority();
+
+            Task newTask = new Task
+            {
+                Id = nextId++,
+                Title = title,
+                Description = description,
+                Priority = priority,
+                IsCompleted = false,
+                CreatedOn = DateTime.Now
+            };
+
+            tasks.Add(newTask);
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"\n Task '{title}' added successfully! (ID: {newTask.Id}");
+            Console.ResetColor();
+        }
+
+        static Priority GetPriority()
+        {
+            while (true)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("Choose (1-3): ");
+                Console.ResetColor();
+
+                string input = Console.ReadLine();
+
+                switch (input)
+                {
+                    case "1":
+                        return Priority.Low;
+                    case "2":
+                        return Priority.Medium;
+                    case "3":
+                        return Priority.High;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Invalid choice! Please enter 1, 2, or 3.");
+                        Console.ResetColor();
+                        break;
+                }
+            }
+        }
+
+        static void ViewAllTasks(){}
+        static void ViewPendingTasks(){}
+        static void ViewCompletedTasks(){}
+        static void MarkTaskAsDone(){}
+        static void EditTask(){}
+        static void DeleteTask(){}
+        static void SortByPriority(){}
+        static void ClearAllTasks(){}
+
+        static void HandleChoice(string choice)
+        {
+            switch (choice)
+            {
+                case "1":
+                    AddNewTask();
+                    break;
+                case "2":
+                    ViewAllTasks();
+                    break;
+                case "3":
+                    ViewPendingTasks();
+                    break;
+                case "4":
+                    ViewCompletedTasks();
+                    break;
+                case "5":
+                    MarkTaskAsDone();
+                    break;
+                case "6":
+                    EditTask();
+                    break;
+                case "7":
+                    DeleteTask();
+                    break;
+                case "8":
+                    SortByPriority();
+                    break;
+                case "9":
+                    ClearAllTasks();
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Invalid choice! Please try again.");
+                    Console.ResetColor();
+                    break;
+            }
+        }
 
 
     }
