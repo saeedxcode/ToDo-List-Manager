@@ -9,6 +9,7 @@
         {
             Console.Clear();
             ShowHeader();
+            ShowStatistics();
             ShowMenu();
 
             string choice = Console.ReadLine();
@@ -39,6 +40,35 @@
             Console.WriteLine("╚══════════════════════════════════════════════════════════╝");
             Console.ResetColor();
             Console.WriteLine();
+        }
+
+        static void ShowStatistics()
+        {
+            int total = tasks.Count;
+            int completed = tasks.Count(x => x.IsCompleted);
+            int pending = total - completed;
+            int progress = total > 0 ? (completed * 100) / total : 0;
+
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine($"Stats: {total} total | {completed} completed | {pending} pending | {progress}% complete");
+            Console.ResetColor();
+
+            // Progress bar
+
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.Write("   [");
+            Console.ResetColor();
+
+            int barWidth = 30;
+            int filled = (progress * barWidth) / 100;
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(new string('█', filled));
+            Console.ResetColor();
+
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.Write(new string('░', barWidth - filled));
+            Console.Write($"] {progress}%\n\n");
+            Console.ResetColor();
         }
 
         static void ShowMenu()
